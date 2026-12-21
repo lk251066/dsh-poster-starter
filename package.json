@@ -1,0 +1,33 @@
+{
+  "name": "dsh-poster-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A bilingual poster design skill for DeepSeek Harness with an offline planning example",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.mjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": "github:lk251066/dsh-poster-starter",
+  "files": [
+    "index.mjs",
+    "demo.mjs",
+    "cordis.patch.yml",
+    "skills",
+    "examples"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-skill": "0.3.0-rc.4"
+  }
+}
