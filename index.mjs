@@ -7,7 +7,8 @@ export const inject = ['skills'];
 const id = 'poster-layout';
 const path = fileURLToPath(new URL('./skills/poster-layout/SKILL.md', import.meta.url));
 
-// Only the three plain scalar fields in our own bundled file are accepted.
+// Keep DSH-specific discovery hints outside the portable skill frontmatter.
+const whenToUse = 'Use before rendering a poster or banner, or when reviewing its layout and exact copy.';
 export async function readSkill(signal) {
   const raw = await readFile(path, { encoding: 'utf8', signal });
   const [header, ...body] = raw.replaceAll('\r\n', '\n').split('\n---\n');
@@ -17,9 +18,9 @@ export async function readSkill(signal) {
   }));
   const content = body.join('\n---\n').trim();
   if (!header.startsWith('---\n') || fields.name !== id || !fields.description ||
-      !fields.whenToUse || !content) throw new Error('Invalid bundled poster skill');
+      !content) throw new Error('Invalid bundled poster skill');
   return {
-    name: id, description: fields.description, whenToUse: fields.whenToUse,
+    name: id, description: fields.description, whenToUse,
     path, provider: name, source: 'bundled', content,
     invocation: { modelInvocable: true, userInvocable: true },
     resourceBase: { kind: 'directory', path: dirname(path) },

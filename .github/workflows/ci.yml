@@ -14,4 +14,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: node demo.mjs
-      - run: npm pack --dry-run
+      - name: Test the packed example in isolation
+        run: |
+          set -eu
+          artifact=$(npm pack --silent)
+          dest=$(mktemp -d)
+          tar -xzf "$artifact" -C "$dest"
+          cd "$dest/package"
+          node demo.mjs banner
+          node skills/poster-layout/scripts/check-copy.mjs examples/long.json examples/long.plan.json

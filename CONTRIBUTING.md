@@ -4,4 +4,4 @@ Keep examples fictional. Do not commit personal profiles, keys, artwork without 
 
 Run `npm ci --ignore-scripts`, `npm test` and `npm pack --dry-run` on Node 24. Verify the packed contents before sharing. Test host upgrades in an isolated profile. The plugin should register only its own skill.
 
-下一轮先用中英文两种虚构活动文案检查排版建议，再评估横幅和长文海报。涉及模型调用的验收需记录模型、测试输入和人工复核结论。
+修改示例时一起核对需求和排版方案，运行活动海报、双语横幅和长图三个离线示例。覆盖漏字、大小写、时间、单位和待确认项。涉及模型调用的验收需记录模型、测试输入和人工复核结论。

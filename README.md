@@ -14,11 +14,31 @@ A small DeepSeek Harness plugin for bilingual poster planning. It registers one 
 
 ## Offline preview · 离线试用
 
-Use Node.js 24 in the repository root. The demo prints the instructions and a fictional brief. It does not call a model or render an image.
+在仓库根目录使用 Node.js 24。三个案例都用虚构信息，包含原始需求和预写的排版方案。演示不调用模型。
 
 ~~~sh
-node demo.mjs
+node demo.mjs event
+node demo.mjs banner
+node demo.mjs long
 ~~~
+
+| 样例 | 阅读顺序 | 待确认 |
+| --- | --- | --- |
+| [手机活动海报](examples/brief.plan.json) · [原文](examples/brief.json) | 标题、时间地点、行动提示 | 日期、地址、照片授权 |
+| [双语横幅](examples/banner.plan.json) · [原文](examples/banner.json) | 双语标题、两种时间、地点、入场方式 | 放映授权、雨天安排 |
+| [长图](examples/long.plan.json) · [原文](examples/long.json) | 集合信息、日程、步行提示、报名要求 | 集合点地址、二维码及落地页 |
+
+### 原文校对
+
+把已确认的文字按阅读顺序放入 `copy`，未决事项放入 `pending`。方案的 `layout` 每行包含原文 `text`、位置 `region`、相对标题的字号比例 `scale` 和对齐方式 `align`。未决事项单独写入方案的 `pending`。没有待确认项时显式填写 `[]`。字段结构见上面的样例。
+
+~~~sh
+node skills/poster-layout/scripts/check-copy.mjs examples/banner.json examples/banner.plan.json
+~~~
+
+校对器逐行比较原文，空格、大小写、数字、标点和顺序都要一致。示例返回 `rows=6 errors=0 pending=2`。末尾加 `--no-pending` 后，有未决项的示例将以状态码 1 结束。请确认事情确已解决，再同步更新需求和方案。未列入需求的事实、翻译质量、最终画面和二维码仍需人工核对。
+
+**English** · Run `node demo.mjs` for the full skill, a fictional brief and the prewritten plan. The checker compares approved strings in order and reports unresolved items. Exit 0 means the requested checks passed, 1 means a mismatch or a failed `--no-pending` check, and 2 means invalid input. It neither calls a model nor inspects pixels.
 
 ## Install in DSH · 安装插件
 
@@ -26,7 +46,7 @@ Use a new profile and a checkout of this repository. The commands below use DSH 
 
 ~~~sh
 npm pack
-npx -y @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile poster-demo add ./dsh-poster-starter-0.1.0.tgz
+npx -y @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile poster-demo add ./dsh-poster-starter-0.2.0.tgz
 npx -y @deepseek-ai/dsh@0.3.0-rc.4 --profile poster-demo --dump-config
 ~~~
 

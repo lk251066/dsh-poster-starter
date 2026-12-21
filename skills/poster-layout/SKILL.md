@@ -1,7 +1,6 @@
 ---
 name: poster-layout
-description: Plan a readable poster from an approved brief, preserve exact copy and check typography, layout and missing assets. 适用于活动海报排版、文案核对和改稿。
-whenToUse: Use before rendering an event poster or reviewing a first draft.
+description: Plan or review an event poster, bilingual banner or long mobile poster before rendering. Preserve approved copy and flag missing facts or assets. 适用于活动海报、双语横幅和长图的排版与文案校对。
 ---
 
 # Poster layout review · 海报排版与校对
@@ -18,12 +17,27 @@ Write the first thing the viewer should remember. Group the next two decisions, 
 
 For a phone poster, test the title and action at thumbnail size. For a wall poster, plan a distance check at the requested physical size. Use one strong alignment line, one accent color and a quiet area behind text. Set Chinese titles at meaningful phrase boundaries. Avoid splitting numbers from their units.
 
+### Adapt the reading order
+
+- At an event, keep the exact time and venue together. Ask for a calendar date if only a weekday is supplied. Keep missing address details and artwork rights in the review notes.
+- For bilingual banners, pair each phrase with its approved counterpart. State which language leads. Keep names, spaced units, dates and times intact. Flag missing translations or contradictory dates for confirmation. Never invent a second language or silently reconcile two versions.
+- For long mobile copy, group consecutive lines by task and keep each time with its activity. Show the main purpose in the first screen. Give sign-up details and conditions room near the end. Increase the canvas height before shrinking body copy. Preserve every approved word through line wraps.
+
 ## Deliver a layout plan
 
 1. Provide a hierarchy table with the exact copy, region, relative size and alignment for each item.
 2. Describe the subject, crop, background and negative space. Keep text and logos separate from generated artwork.
 3. List the editable layers and identify any missing licensed assets. Reserve space for missing QR artwork without generating a fake code.
 4. Check the copy against the brief line by line. Flag any missing facts and state which visual checks still require a rendered draft.
+
+## Optional local copy check
+
+Use this only for a structured handoff. For a normal review, give the plan directly. The visible text belongs in `layout` and nowhere else. Keep review notes outside the art.
+
+- The brief contains `copy`, the approved text strings in reading order, and `pending`, the unresolved questions or assets. Use an explicit empty array when there are none.
+- The plan contains `layout`, one record per string in the same order, and `pending` including every unresolved item. Each record has `text`, a descriptive `region`, a positive `scale` relative to the title, and `align` (`start`, `center` or `end`). Use visual wrapping without changing the string. Put suggested rewrites in notes and wait for approval.
+- With Node.js 24 and the skill folder as the working directory, run `node scripts/check-copy.mjs brief.json plan.json`. Add `--no-pending` when all open items must be resolved. If the script is unavailable, compare line by line and report that the check was manual.
+- A match only verifies the supplied strings, order and recorded questions. Check facts, translations, legibility and final artwork separately.
 
 ## Example · 虚构活动
 

@@ -1,0 +1,57 @@
+{
+  "layout": [
+    {
+      "text": "桥下放映会",
+      "region": "左上中文主标题",
+      "scale": 1,
+      "align": "start"
+    },
+    {
+      "text": "Cinema Under the Bridge",
+      "region": "中文标题下方",
+      "scale": 0.44,
+      "align": "start"
+    },
+    {
+      "text": "7 月 18 日 19:30",
+      "region": "右侧第一行",
+      "scale": 0.46,
+      "align": "start"
+    },
+    {
+      "text": "18 JUL · 7:30 PM",
+      "region": "中文时间下方",
+      "scale": 0.36,
+      "align": "start"
+    },
+    {
+      "text": "南岸广场 / South Bank Plaza",
+      "region": "左下双语地点",
+      "scale": 0.32,
+      "align": "start"
+    },
+    {
+      "text": "免费入场 · Free admission",
+      "region": "右下入场信息",
+      "scale": 0.3,
+      "align": "start"
+    }
+  ],
+  "composition": "左侧约六成放中英文标题和地点，右侧放两种时间及入场信息。中文领读，英文在相应中文旁完整保留。桥拱只在上沿留白处出现，避免切入字面。",
+  "layers": [
+    "深蓝底色",
+    "单色桥拱轮廓",
+    "双语标题",
+    "双语时间",
+    "地点",
+    "入场信息"
+  ],
+  "pending": [
+    "放映授权",
+    "雨天安排"
+  ],
+  "checks": [
+    "逐项对照两种语言的日期、时间和地点。",
+    "横幅按实际观看距离测读英文副标题，确认长地名没有断行。"
+  ]
+}

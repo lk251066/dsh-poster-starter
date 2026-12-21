@@ -12,6 +12,7 @@ test('DSH lists the bundled layout and loads its body on demand', async t => {
   const summaries = await ctx.skills.list();
   assert.deepEqual(summaries.map(s => s.name), ['poster-layout']);
   assert.equal(summaries[0].content, undefined);
+  assert.ok(summaries[0].whenToUse?.trim());
   const skill = await ctx.skills.get('poster-layout');
   assert.equal(skill.invocation.userInvocable, true);
   assert.equal(skill.invocation.modelInvocable, true);
